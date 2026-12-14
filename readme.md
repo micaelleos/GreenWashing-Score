@@ -23,6 +23,7 @@ Ferramenta que analisa relatórios de sustentabilidade (padrão GRI). Um agente 
 Requer Python 3.11+.
 
 ```bash
+cd legacy
 python -m venv myenv && source myenv/bin/activate
 pip install -r requirements.txt
 export OPEN_API_KEY=<sua_chave_openai>   # o código lê OPEN_API_KEY
@@ -32,7 +33,16 @@ streamlit run app.py                      # http://localhost:8501
 
 ## Executar a nova stack
 
-As instruções (`make install`, `make dev`, `make test`) entram aqui a partir da [fase 1](docs/07-roadmap.md#fase-1--esqueleto-do-monorepo).
+Pré-requisitos: Python 3.12 com [uv](https://docs.astral.sh/uv/), Node 20+ e Java 21+ (emuladores Firebase).
+
+```bash
+make install   # dependências da API (uv) e do web (npm)
+make dev       # emuladores Firebase (UI :4000) + API (:8080) + Vite (:5173)
+make lint      # ruff + vue-tsc
+make test      # pytest + vitest
+```
+
+Estrutura: `api/` (FastAPI), `web/` (Vue 3), `legacy/` (Streamlit antigo), `docs/`.
 
 ## Tecnologias (alvo)
 

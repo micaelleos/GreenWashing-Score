@@ -2,7 +2,7 @@
 
 Tom: **limpo, sóbrio, confiável**. O visual ESG vem de verdes profundos e neutros quentes, não de ícones de folhinha. A prioridade é a leitura de dados.
 
-## Cores (tokens Tailwind em `web/tailwind.config.ts`)
+## Cores (tokens Tailwind v4 em `@theme`, arquivo `web/src/style.css`)
 
 | Token | Hex | Uso |
 |---|---|---|

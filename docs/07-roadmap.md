@@ -7,7 +7,7 @@ Status: ⬜ a fazer · 🟨 em andamento · ✅ concluída
 | # | Fase | Status |
 |---|---|---|
 | 0 | Documentação | ✅ |
-| 1 | Esqueleto do monorepo | ⬜ |
+| 1 | Esqueleto do monorepo | ✅ |
 | 2 | Auth, upload e indexação | ⬜ |
 | 3 | Agente de análise | ⬜ |
 | 4 | Agente de chat | ⬜ |
@@ -22,7 +22,7 @@ Status: ⬜ a fazer · 🟨 em andamento · ✅ concluída
 - `docs/00`–`07`, ADRs 0001–0006, constituição (`.specify/memory/constitution.md`), `readme.md` reescrito e `CLAUDE.md`.
 - **Aceite**: todos os arquivos existem e os links relativos resolvem.
 
-## Fase 1 — Esqueleto do monorepo
+## Fase 1 — Esqueleto do monorepo ✅
 - Mover o código Streamlit para `legacy/` (`app.py`, `page/`, `src/`, `.streamlit/`, `requirements.txt`). Apagar `__pycache__` versionados.
 - `api/`: FastAPI com `GET /health` e `GET /criteria`, `pyproject.toml` (gerenciado com `uv`), `ruff` e `pytest`.
 - `web/`: Vue 3 + Vite + TS + Tailwind (tokens do design system), layout com sidebar e páginas vazias, `vitest`.

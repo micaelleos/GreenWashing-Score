@@ -34,7 +34,7 @@ flowchart LR
 - Tailwind CSS com os tokens de [06-design-system.md](06-design-system.md). Gráficos com ECharts.
 - **Leitura** de relatórios, status, análises e mensagens: direto do Firestore com `onSnapshot`. Isso dá tempo real sem polling, e as regras de segurança limitam cada usuário ao próprio `uid`.
 - **Escrita e ações**: sempre pela API, com `Authorization: Bearer <Firebase ID token>`.
-- Hospedagem no Firebase Hosting, com rewrite `/api/**` → Cloud Run (mesmo domínio, sem CORS em produção).
+- Hospedagem no Firebase Hosting, com rewrite `/api/**` → Cloud Run (mesmo domínio, sem CORS em produção). Serviço `gri-score-api`, região `southamerica-east1` (ajustável em `firebase.json`). Em dev, o Vite faz proxy de `/api` para `localhost:8080`.
 
 ### Backend — `api/`
 - Python 3.12, FastAPI, `firebase-admin`, `pypdf`, `google-genai` (embeddings no Vertex) e `claude-agent-sdk`.

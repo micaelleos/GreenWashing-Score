@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Tokens do design system — ver docs/06-design-system.md */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-900: #0f3d2e;
+  --color-brand-700: #1e6b52;
+  --color-brand-500: #2f8f6b;
+  --color-brand-100: #e6f2ec;
+  --color-sand-50: #fafaf7;
+  --color-ink-900: #1f2933;
+  --color-ink-600: #52606d;
+  --color-line: #e4e7eb;
+  --color-risk-low: #2f8f6b;
+  --color-risk-moderate: #b7791f;
+  --color-risk-high: #b42318;
+}
+
+body {
+  @apply bg-sand-50 font-sans text-ink-900 antialiased;
+}

@@ -7,12 +7,12 @@ O projeto está em migração do Streamlit legado para Vue + FastAPI + Firebase 
 - `docs/`: documentação (PT-BR). Fonte da verdade para arquitetura (`02`), dados (`03`), API (`04`), agentes (`05`) e design (`06`).
 - `api/`: FastAPI (a partir da fase 1).
 - `web/`: Vue 3 (a partir da fase 1).
-- `legacy/`: Streamlit antigo, só como referência (a partir da fase 1; removido na fase 7). Até lá ele fica na raiz: `app.py`, `page/`, `src/`.
+- `legacy/`: Streamlit antigo, só como referência (removido na fase 7).
 
 ## Comandos (a partir da fase 1)
 - `make install`: dependências (`uv` para a API, `npm` para o web).
 - `make dev`: emuladores Firebase + API (`:8080`) + Vite (`:5173`).
-- `make lint`: `ruff` + `eslint`/`vue-tsc`.
+- `make lint`: `ruff` + `vue-tsc`.
 - `make test`: `pytest` (sem serviços pagos) + `vitest`.
 - `pytest -m live`: testes reais contra o Claude/Vertex (precisam de credenciais; não rodam no CI).
 

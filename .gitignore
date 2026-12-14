@@ -1,3 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+myenv/
+
+# Node
+node_modules/
+web/dist/
+
+# Firebase
+.firebase/
+*-debug.log
+firebase-export-*/
+
+# Ambiente
+.env
+.env.*
+
+# Legado
 notebooks
-myenv
 chroma
+data/

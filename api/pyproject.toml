@@ -1,0 +1,28 @@
+[project]
+name = "gri-score-api"
+version = "0.1.0"
+description = "API do GRI Score"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx2",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: testes que chamam serviços reais (Claude/Vertex)"]
+addopts = "-m 'not live'"
