@@ -1,97 +1,44 @@
-# **ESG Report Analysis and Greenwashing Detection**  
+# GRI Score — Análise de relatórios ESG e detecção de greenwashing
 
-This project is an interactive application developed with **Streamlit**, **LangChain**, and **LangGraph**, designed to ingest and analyze reports from companies with Environmental, Social, and Governance (ESG) commitments. The tool identifies potential signs of **greenwashing** in reports and assigns a score based on specific criteria. Users can also search for information within the document through a **Retrieval-Augmented Generation (RAG)**-based chat.  
+Ferramenta que analisa relatórios de sustentabilidade (padrão GRI). Um agente de IA atribui notas de 0 a 5 em sete critérios de risco de **greenwashing**, justifica cada nota, recomenda melhorias e responde perguntas sobre o relatório num chat.
 
----  
+> 🚧 **Em modernização.** O app atual (Streamlit + LangGraph + OpenAI) está sendo reescrito como **Vue 3 (Firebase Hosting) + API FastAPI (Cloud Run) + Firebase + Claude Agent SDK**. Veja o [roadmap](docs/07-roadmap.md).
 
-## **Features**  
+## Documentação
 
-1. **Report Upload**:  
-   - Allows users to upload ESG reports in PDF or text format.  
+| Documento | Conteúdo |
+|---|---|
+| [Visão geral](docs/00-visao-geral.md) | Propósito, funcionalidades, critérios |
+| [Arquitetura atual](docs/01-arquitetura-atual.md) | Como o legado funciona e suas limitações |
+| [Arquitetura alvo](docs/02-arquitetura-alvo.md) | Componentes, segurança, ambiente local |
+| [Modelo de dados](docs/03-modelo-de-dados.md) | Firestore, Storage, regras |
+| [API](docs/04-api.md) | Contrato dos endpoints |
+| [Agentes](docs/05-agentes.md) | Prompts, ferramentas, saída estruturada |
+| [Design system](docs/06-design-system.md) | Cores, tipografia, componentes |
+| [Roadmap](docs/07-roadmap.md) | Fases, status e critérios de aceite |
+| [ADRs](docs/adr/) | Decisões de arquitetura |
 
-2. **Automated Analysis**:  
-   - The tool evaluates the report based on predefined **greenwashing** risk criteria, such as:  
-     - Vague or exaggerated language.  
-     - Lack of clear metrics.  
-     - Disproportionate or inconsistent claims compared to financial or environmental impact data.  
+## Executar o app legado (Streamlit)
 
-3. **Risk Scoring**:  
-   - Assigns a risk score to the report, indicating the likelihood of **greenwashing**.  
+Requer Python 3.11+.
 
-4. **RAG Chat**:  
-   - Provides an interactive search system, allowing users to query the report content through Q&A.  
-
-5. **Intuitive Interface**:  
-   - Built with Streamlit, ensuring easy navigation and result visualization.  
-
----  
-
-## **Installation**  
-
-Follow the steps below to set up and run the project in your local environment.  
-
-### **Prerequisites**  
-
-Ensure you have the following tools installed:  
-- Python 3.8 or later  
-- pip (Python package manager)  
-
-### **Step 1: Clone the Repository**  
 ```bash
-git clone https://github.com/micaelleos/GreenWashing-Score.git
-cd GreenWashing-Score
-```  
-
-### **Step 2: Create a Virtual Environment**  
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows, use: venv\Scripts\activate
-```  
-
-### **Step 3: Install Dependencies**  
-```bash
+python -m venv myenv && source myenv/bin/activate
 pip install -r requirements.txt
-```  
+export OPEN_API_KEY=<sua_chave_openai>   # o código lê OPEN_API_KEY
+mkdir -p data/stage data/processed
+streamlit run app.py                      # http://localhost:8501
+```
 
-### **Step 4: Configure Environment Variables**  
+## Executar a nova stack
 
-Create a `.env` file in the project root and set the following variables:  
-```env
-OPENAI_API_KEY=your_openai_api_key
-```  
+As instruções (`make install`, `make dev`, `make test`) entram aqui a partir da [fase 1](docs/07-roadmap.md#fase-1--esqueleto-do-monorepo).
 
-> ⚠️ Replace `your_openai_api_key` with your actual API key.  
+## Tecnologias (alvo)
 
-### **Step 5: Run the Application**  
-```bash
-streamlit run app.py
-```  
+Vue 3 · Vite · TypeScript · Tailwind · Firebase (Hosting, Auth, Firestore, Storage) · FastAPI · Cloud Run · Vertex AI (embeddings) · Claude Agent SDK.
 
-The application will be available at [http://localhost:8501](http://localhost:8501).  
-
----  
-
-## **Project Structure**  
-
-```plaintext
-GreenWashing Score/
-├── app.py                 # Main Streamlit application file
-├── src
-|   ├── scripts
-|   |   ├── analysis/
-|   |   │   ├── risk_scoring.py    # Risk scoring module
-|   |   │   ├── criteria.json      # Greenwashing analysis criteria
-|   |   ├── chat/
-|   |   │   ├── document_loader.py # Document loading and processing
-|   |   │   ├── chat_rag.py        # RAG Chat implementation with LangChain
-├── data/                  # Directory for temporary file storage
-├── requirements.txt       # Dependency list
-├── README.md              # Project documentation
-├── .env.example           # Example environment variable configuration
-└── .gitignore             # Git ignore file
-```  
-
----  
+---
 
 ## **Licensing**  
 
@@ -115,40 +62,14 @@ Contact us via email at [micaelle.osouza@gmail.com] for licensing details.
 
 ---  
 
-## **Contributing**  
+## Contribuindo
 
-Contributions are welcome! Follow these steps to collaborate:  
+1. Leia a [constituição](.specify/memory/constitution.md) e o [roadmap](docs/07-roadmap.md).
+2. Crie uma branch por fase ou funcionalidade: `git checkout -b minha-feature`.
+3. Garanta lint e testes verdes e atualize `docs/` quando mudar arquitetura, API, dados ou agentes.
+4. Abra um Pull Request.
 
-1. Fork the project.  
-2. Create a new branch for your changes:  
-   ```bash
-   git checkout -b my-feature
-   ```  
-3. Commit your changes:  
-   ```bash
-   git commit -m "Add new feature"
-   ```  
-4. Push to the main branch:  
-   ```bash
-   git push origin my-feature
-   ```  
-5. Open a **Pull Request** on GitHub.  
+## Contato
 
----  
-
-## **Technologies Used**  
-
-- **[Streamlit](https://streamlit.io/)**: For building the interactive interface.  
-- **[LangChain](https://www.langchain.com/)**: For implementing language models and data retrieval.  
-- **[LangGraph](https://github.com/langgraph)**: For advanced workflow orchestration.  
-- **Python**: The main programming language for this project.  
-
----  
-
-## **Contact**  
-
-For questions or support, reach out via:  
-- **Email**: micaelle.osouza@gmail.com  
-- **GitHub**: [Micaelle Souza](https://github.com/micaelleos)  
-
-
+- **GitHub**: [Micaelle Souza](https://github.com/micaelleos)
+- **E-mail**: micaelle.osouza@gmail.com
